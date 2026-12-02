@@ -11,7 +11,7 @@ fig-align: center
 out-width: "95%"
 ---
 
-I'm currently taking a course on research methods in demography, and population pyramids turn up in nearly every session: two bar charts set back to back, men on one side and women on the other, with the youngest age group at the bottom and the oldest at the top. A single pyramid carries a country's fertility, mortality, migration and baby booms in one shape, which is why demographers draw them all the time. So when I sat down to draw one in ggplot2, I assumed a dedicated tool would be waiting for me, and was surprised to find mostly a recipe instead: negate the counts of one sex, relabel the axis with `abs()`, compute symmetric limits by hand, flip the coordinates, and hope that nothing you add to the plot afterwards notices the trick.
+I'm currently taking a course on research methods in demography, and population pyramids turn up in nearly every session: two bar charts set back to back, men on one side and women on the other, with the youngest age group at the bottom and the oldest at the top. A single pyramid carries a country's fertility, mortality, migration and baby booms in one shape, which is why demographers draw them all the time. So when I sat down to draw one in ggplot2, I assumed a dedicated tool would be waiting for me, and was surprised to find mostly a recipe instead: negate the counts of one sex, relabel the axis with `abs()`, compute symmetric limits by hand, flip the coordinates, and hope that nothing you add to the plot afterward notices the trick.
 
 So I spent a while reading how statistical agencies and R users actually build pyramids, went through the existing packages to see where each of them stops, and then built the package I had been hoping to find. I'm happy to announce that **ggpyramid 0.1.0** is now on CRAN. ggpyramid is a ggplot2 extension in which a population pyramid is made of ordinary ggplot2 components, so scales, facets, themes and further layers work exactly as they do anywhere else in ggplot2.
 
@@ -29,7 +29,7 @@ library(dplyr)
 
 ## A first pyramid
 
-The package ships with `europe_pop`, the population of France, Ireland, Italy and Poland on 1 January 2004 and 2024, by five-year age group and sex, from Eurostat. It has the shape most published population data comes in, one row per country, year, age group and sex:
+The package ships with `europe_pop`, the population of France, Ireland, Italy and Poland on January 1, 2004 and 2024, by five-year age group and sex, from Eurostat. It has the shape most published population data comes in, one row per country, year, age group and sex:
 
 ```{r}
 head(europe_pop)
@@ -43,14 +43,14 @@ head(europe_pop)
 france <- europe_pop |> filter(country == "France", year == 2024)
 
 ggplot(france, aes(x = population, y = age, fill = sex)) +
-  geom_pyramid(width = 1, colour = "white") +
+  geom_pyramid(width = 1, color = "white") +
   scale_x_continuous(labels = scales::label_comma()) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(x = NULL, y = NULL, fill = NULL) +
   theme_pyramid()
 ```
 
-Three details in this plot are things the usual recipe makes you do by hand. The value axis is labelled without a minus sign on the left; the two halves share one symmetric range, so a bar of a given length means the same number on either side; and the age labels sit in a gap between the halves, where they can't hide a bar. The data went in exactly as it was, with no column negated beforehand, and `theme_pyramid()` adds a minimal theme with the legend on top, where it reads as a heading for the two sides.
+Three details in this plot are things the usual recipe makes you do by hand. The value axis is labeled without a minus sign on the left; the two halves share one symmetric range, so a bar of a given length means the same number on either side; and the age labels sit in a gap between the halves, where they can't hide a bar. The data went in exactly as it was, with no column negated beforehand, and `theme_pyramid()` adds a minimal theme with the legend on top, where it reads as a heading for the two sides.
 
 ## Records or tables, counts or shares
 
@@ -75,7 +75,7 @@ The bars count the respondents and the outline sums the published population, an
 #| label: fig-survey
 #| fig-alt: "A population pyramid of 1,500 simulated survey respondents from Ireland, drawn as bars showing the percentage of the sample in each age group and sex, with a black stepped outline showing the same shares for Ireland's 2024 population. The bars and the outline mostly agree, with small gaps in both directions."
 ggplot(survey, aes(y = age, fill = sex)) +
-  geom_pyramid(denominator = "total", width = 1, colour = "white") +
+  geom_pyramid(denominator = "total", width = 1, color = "white") +
   geom_pyramid_outline(
     data = ireland,
     aes(x = population),
@@ -83,7 +83,7 @@ ggplot(survey, aes(y = age, fill = sex)) +
     linewidth = 0.6
   ) +
   scale_x_continuous(labels = scales::label_percent()) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(
     x = NULL, y = NULL, fill = "Survey (n = 1,500)",
     caption = "The outline shows Ireland's 2024 population."
@@ -95,7 +95,7 @@ Where a bar stops short of the outline, that age group and sex is under-represen
 
 ## Where the age axis goes, and which side is on the left
 
-Statistical agencies don't agree on where the age labels belong. The US Census Bureau's [design standard for population pyramids](https://xdgov.github.io/data-design-standards/visualizations/population-pyramid) recommends labelling the age axis on both sides and advises against labels in the centre, while many published pyramids put them right down the middle. `coord_pyramid()` leaves the choice to you: `age_axis` takes `"left"` (the default), `"right"`, `"both"` or `"centre"`, and `gap` sets the width of the space between the halves.
+Statistical agencies don't agree on where the age labels belong. The US Census Bureau's [design standard for population pyramids](https://xdgov.github.io/data-design-standards/visualizations/population-pyramid) recommends labeling the age axis on both sides and advises against labels in the center, while many published pyramids put them right down the middle. `coord_pyramid()` leaves the choice to you: `age_axis` takes `"left"` (the default), `"right"`, `"both"` or `"center"`, and `gap` sets the width of the space between the halves.
 
 Which sex goes on the left is a convention too. Most official sources put men on the left, which is what you get when `Male` is the first level of the side variable, and `left` in `coord_pyramid()` chooses the other side by name. Since it lives in the coordinate system it applies to every layer of the plot at once, so labels and outlines can't drift to a different side from their bars:
 
@@ -103,7 +103,7 @@ Which sex goes on the left is a convention too. Most official sources put men on
 #| label: fig-left
 #| fig-alt: "The same pyramid of France in 2024 with women on the left and men on the right, age labels on both outer sides, and a narrow gap in the middle where each half starts from its own zero."
 ggplot(france, aes(x = population, y = age, fill = sex)) +
-  geom_pyramid(width = 1, colour = "white") +
+  geom_pyramid(width = 1, color = "white") +
   scale_x_continuous(
     labels = scales::label_number(scale = 1e-6, suffix = "M")
   ) +
@@ -130,7 +130,7 @@ p_italy <- ggplot(italy, aes(x = population, y = age, fill = sex)) +
   scale_x_continuous(
     labels = scales::label_number(scale = 1e-6, suffix = "M")
   ) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(
     x = NULL, y = NULL, fill = "2024",
     caption = "The outline shows 2004."
@@ -169,11 +169,11 @@ ggplot(europe_pop, aes(x = population, y = age, fill = sex)) +
 
 ## Labels and subgroups
 
-`geom_pyramid_text()` writes the value of each bar at its end. It aggregates the data exactly as the bars do, so it needs no extra mapping, and the labels go `"outside"` the bars by default or `"inside"` them, formatted by any labelling function from scales:
+`geom_pyramid_text()` writes the value of each bar at its end. It aggregates the data exactly as the bars do, so it needs no extra mapping, and the labels go `"outside"` the bars by default or `"inside"` them, formatted by any labeling function from scales:
 
 ```{r}
 #| label: fig-labels
-#| fig-alt: "A population pyramid of Ireland in 2024 showing each age group as a percentage of its own sex, with the percentage written at the outer end of every bar on both sides and the age labels in a gap at the centre."
+#| fig-alt: "A population pyramid of Ireland in 2024 showing each age group as a percentage of its own sex, with the percentage written at the outer end of every bar on both sides and the age labels in a gap at the center."
 ggplot(ireland, aes(x = population, y = age, fill = sex)) +
   geom_pyramid(denominator = "side") +
   geom_pyramid_text(
@@ -185,7 +185,7 @@ ggplot(ireland, aes(x = population, y = age, fill = sex)) +
     labels = scales::label_percent(),
     expand = expansion(mult = 0.15)
   ) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(x = "Share of each sex", y = NULL, fill = NULL) +
   theme_pyramid()
 ```
@@ -194,7 +194,7 @@ When `fill` should show something other than the side – a region, a place of b
 
 ```{r}
 #| label: fig-subgroups
-#| fig-alt: "A population pyramid in which each sex's bars are split into two stacked segments, Ireland and Poland in 2024, with men on the left and women on the right and the age labels at the centre."
+#| fig-alt: "A population pyramid in which each sex's bars are split into two stacked segments, Ireland and Poland in 2024, with men on the left and women on the right and the age labels at the center."
 europe_pop |>
   filter(year == 2024, country %in% c("Ireland", "Poland")) |>
   ggplot(aes(x = population, y = age, fill = country, side = sex)) +
@@ -202,7 +202,7 @@ europe_pop |>
   scale_x_continuous(
     labels = scales::label_number(scale = 1e-6, suffix = "M")
   ) +
-  coord_pyramid(age_axis = "centre") +
+  coord_pyramid(age_axis = "center") +
   labs(x = NULL, y = NULL, fill = NULL) +
   theme_pyramid()
 ```
@@ -219,13 +219,13 @@ Before writing any code I went through what already exists, and it's worth layin
 | [ggpol](https://github.com/erocoar/ggpol) | `facet_share()`, a facet with a shared axis | Archived on CRAN in December 2025 |
 | [ggstats](https://CRAN.R-project.org/package=ggstats) | `geom_pyramid()`, a true ggplot2 layer | The side comes from a category's position in a diverging stack, as shown below |
 
-ggstats is the closest relative, and the one I learned the most from. Its `geom_pyramid()`, added alongside `geom_likert()` and `geom_diverging()`, is a genuine ggplot2 layer that mirrors the bars in a position adjustment, which is the design ggpyramid uses as well. The difference is where the side comes from. `position_diverging()` stacks the categories of each age group and centres the stack so that half of the categories fall on each side of zero, which is exactly right for a Likert scale, where the neutral answer belongs on the zero line. In a pyramid it means that the side depends on how many categories each age group happens to have, so when an age group holds only one sex – no men aged 85+ in a small town or a small sample – the lone bar is centred across the middle, half of it on the men's side, without a warning. To see it, drop the men aged 85+ from the French table:
+ggstats is the closest relative, and the one I learned the most from. Its `geom_pyramid()`, added alongside `geom_likert()` and `geom_diverging()`, is a genuine ggplot2 layer that mirrors the bars in a position adjustment, which is the design ggpyramid uses as well. The difference is where the side comes from. `position_diverging()` stacks the categories of each age group and centers the stack so that half of the categories fall on each side of zero, which is exactly right for a Likert scale, where the neutral answer belongs on the zero line. In a pyramid it means that the side depends on how many categories each age group happens to have, so when an age group holds only one sex – no men aged 85+ in a small town or a small sample – the lone bar is centered across the middle, half of it on the men's side, without a warning. To see it, drop the men aged 85+ from the French table:
 
 ```{r}
 #| label: fig-ggstats
 #| fig-width: 9
 #| fig-asp: 0.5
-#| fig-alt: "Two population pyramids of France in 2024 from which the men aged 85+ were removed. On the left, drawn with ggstats, the women aged 85+ bar is centred on zero, so half of it extends into the men's side. On the right, drawn with ggpyramid, the women aged 85+ bar sits entirely on the women's side and the men's side is empty for that age group."
+#| fig-alt: "Two population pyramids of France in 2024 from which the men aged 85+ were removed. On the left, drawn with ggstats, the women aged 85+ bar is centered on zero, so half of it extends into the men's side. On the right, drawn with ggpyramid, the women aged 85+ bar sits entirely on the women's side and the men's side is empty for that age group."
 no_old_men <- france |> filter(!(age == "85+" & sex == "Male"))
 
 # ggstats is not attached here, so its default position is passed explicitly
@@ -244,17 +244,17 @@ library(patchwork)
 p_ggstats + p_ggpyramid + plot_layout(guides = "collect") & theme_pyramid()
 ```
 
-ggstats documents this case and fixes it with `complete = "fill"`, which is not the default for its `geom_pyramid()`. In ggpyramid the side is a variable rather than a position, so a missing row simply means a missing bar, and the same distinction is what lets ggpyramid colour the bars by one variable while splitting them by another, which ggstats can only express by merging both into a single `fill` variable. ggpyramid also adds the parts of a pyramid that live beyond the bars: the age axis in the centre, the outline layer, labels that know their side, and the left side chosen by name. If you use both packages, note that each exports a `geom_pyramid()` and a `geom_pyramid_text()`, so the one you load last wins, and `ggpyramid::geom_pyramid()` settles it.
+ggstats documents this case and fixes it with `complete = "fill"`, which is not the default for its `geom_pyramid()`. In ggpyramid the side is a variable rather than a position, so a missing row simply means a missing bar, and the same distinction is what lets ggpyramid color the bars by one variable while splitting them by another, which ggstats can only express by merging both into a single `fill` variable. ggpyramid also adds the parts of a pyramid that live beyond the bars: the age axis in the center, the outline layer, labels that know their side, and the left side chosen by name. If you use both packages, note that each exports a `geom_pyramid()` and a `geom_pyramid_text()`, so the one you load last wins, and `ggpyramid::geom_pyramid()` settles it.
 
 ## Under the hood
 
-The design comes down to splitting the work between two ggplot2 components. `position_pyramid()`, the default position of every ggpyramid layer, owns correctness: inside the plot it makes the values on the left side negative and stacks subgroups within each side, while the data you pass in stays as it is. `coord_pyramid()` owns presentation: the absolute labels, the symmetric range, the placement of the age axis and the gap at the centre.
+The design comes down to splitting the work between two ggplot2 components. `position_pyramid()`, the default position of every ggpyramid layer, owns correctness: inside the plot it makes the values on the left side negative and stacks subgroups within each side, while the data you pass in stays as it is. `coord_pyramid()` owns presentation: the absolute labels, the symmetric range, the placement of the age axis and the gap at the center.
 
 That split has two consequences I care about. If you replace `coord_pyramid()` with another coordinate system, the plot remains correct and only the presentation goes away, and `scale_x_pyramid()` brings the absolute labels back. And because the mirroring is done by a position rather than by a particular geom, any ggplot2 layer can join a pyramid with `position = "pyramid"`. Here Italy's 2004 population is drawn as points over the 2024 bars, with nothing more than `geom_point()`:
 
 ```{r}
 #| label: fig-points
-#| fig-alt: "A population pyramid of Italy in 2024 drawn as pale bars, with a dot for each age group and sex marking the 2004 population. The dots sit beyond the bars for most age groups under 45 and inside them from 45 upwards."
+#| fig-alt: "A population pyramid of Italy in 2024 drawn as pale bars, with a dot for each age group and sex marking the 2004 population. The dots sit beyond the bars for most age groups under 45 and inside them from 45 upward."
 ggplot(mapping = aes(x = population, y = age)) +
   geom_pyramid(
     data = filter(italy, year == 2024),
@@ -262,13 +262,13 @@ ggplot(mapping = aes(x = population, y = age)) +
   ) +
   geom_point(
     data = filter(italy, year == 2004),
-    aes(colour = sex), position = "pyramid", size = 2
+    aes(color = sex), position = "pyramid", size = 2
   ) +
   scale_x_continuous(
     labels = scales::label_number(scale = 1e-6, suffix = "M")
   ) +
-  coord_pyramid(age_axis = "centre") +
-  labs(x = NULL, y = NULL, fill = "2024", colour = "2004") +
+  coord_pyramid(age_axis = "center") +
+  labs(x = NULL, y = NULL, fill = "2024", color = "2004") +
   theme_pyramid()
 ```
 
