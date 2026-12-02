@@ -13,7 +13,7 @@ website:
   # the host that answers 200, otherwise every canonical URL, og:url, sitemap entry
   # and feed link points at a redirect and Google files them as "Page with redirect".
   site-url: https://matanhakim.com
-  description: "Matan Hakim's personal website"
+  description: "Policy data scientist working in R: open-source packages, policy research and writing on data and AI."
   image: profile.jpg
   favicon: profile.jpg
   twitter-card: true

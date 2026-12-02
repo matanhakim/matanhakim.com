@@ -32,6 +32,8 @@ title: "Matan Hakim - CV"
 
 ## Open Source contributions
 
+-   Author and maintainer of [ggpyramid](https://matanhakim.github.io/ggpyramid/), an R package for drawing population pyramids as ggplot2 layers (on CRAN since 2026)
+
 -   Author and maintainer of [rtlr](https://matanhakim.github.io/rtlr/), an R package for RTL languages
 
 -   Author and maintainer of [il.cbs.muni](https://matanhakim.github.io/il.cbs.muni/), an R package for handling Israeli CBS municipal data
@@ -66,7 +68,7 @@ Inequality in Cultural Funding as a Tool to Build Political Loyalty (2024)](http
 
 -   [Summer Academy on Cultural and Creative Industries and Local Development](https://www.oecd.org/cfe/leed/summer-academy.htm), the OECD, Trento, Italy, 2022
 
--   [World Urban Forum 11](https://wuf.unhabitat.org/wuf11https://wuf.unhabitat.org/wuf11), UN-HABITAT, June 2022, Katowice, Poland
+-   [World Urban Forum 11](https://wuf.unhabitat.org/wuf11), UN-HABITAT, June 2022, Katowice, Poland
 
 -   [Cultural Mapping and Connecting with Place](https://ces.uc.pt/summerwinterschools/?lang=1&id=28189), University of Coimbra, March 2022, Caldas Da Rainha, Portugal
 
