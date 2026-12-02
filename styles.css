@@ -1,1 +1,64 @@
 /* css styles */
+
+/* Home page: the four "How I can help" items as a two-column card grid.
+   Colors come from Bootstrap variables so flatly and darkly both work. */
+.services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.service {
+  border: 1px solid var(--bs-border-color);
+  border-left: 4px solid var(--bs-primary);
+  border-radius: 0.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--bs-tertiary-bg);
+}
+
+.service h3 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.service p {
+  margin-bottom: 0;
+}
+
+@media (max-width: 767.98px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+}
+
+.all-posts {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+/* Recent-posts cards on the home page: the theme's card title is too large
+   for three columns, so long titles wrapped into five or six lines. */
+#listing-recent-posts .card-title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+/* On phones trestles stacks the five profile links as full-width buttons,
+   which pushes the text a whole screen down. Keep them in one row. */
+@media (max-width: 991.98px) {
+  div.quarto-about-trestles .about-entity .about-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  div.quarto-about-trestles .about-entity .about-link {
+    width: auto;
+    margin: 0;
+    padding: 0.4em 0.7em;
+  }
+}

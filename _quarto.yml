@@ -19,7 +19,7 @@ website:
   twitter-card: true
   open-graph: true
   navbar:
-    title: "Matan Hakim - Policy Data Scientist"
+    title: "Matan Hakim"
     right:
       - text: "About"
         file: index.qmd

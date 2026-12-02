@@ -1,9 +1,20 @@
 ---
-title: "Matan Hakim - Policy Data Scientist"
-description: "Matan Hakim is a policy data scientist and Co-Founder and Head of Research at the Israeli Institute for Cultural Policy. He builds open-source R packages and writes about R, data and AI for policy research."
+title: "Matan Hakim"
+subtitle: "Policy Data Scientist"
+pagetitle: "Matan Hakim - Policy Data Scientist"
 image: profile.jpg
+# Search and link-preview text. Kept out of `description`, which the trestles
+# template would print under the photo and repeat the opening paragraph.
+description-meta: "Matan Hakim is a policy data scientist and Co-Founder and Head of Research at the Israeli Institute for Cultural Policy. He builds open-source R packages and writes about R, data and AI for policy research."
+open-graph:
+  description: "Matan Hakim is a policy data scientist and Co-Founder and Head of Research at the Israeli Institute for Cultural Policy. He builds open-source R packages and writes about R, data and AI for policy research."
+twitter-card:
+  description: "Matan Hakim is a policy data scientist and Co-Founder and Head of Research at the Israeli Institute for Cultural Policy. He builds open-source R packages and writes about R, data and AI for policy research."
+page-layout: full
 about:
-  template: jolla
+  template: trestles
+  image-width: 14em
+  image-shape: round
   links:
     - icon: github
       href: https://github.com/matanhakim
@@ -20,36 +31,52 @@ listing:
   id: recent-posts
   contents: "posts/*/index.qmd"
   sort: "date desc"
-  type: table
+  type: grid
+  grid-columns: 3
   max-items: 3
-  fields: [date, title]
+  fields: [image, date, title]
+  image-height: 140px
   sort-ui: false
   filter-ui: false
 ---
 
-I'm a policy data scientist who turns public data into evidence that organizations and decision-makers can act on, and I build open-source R tools that make the same work easier for others.
+::: {.lead}
+I'm a policy data scientist working on inequality, cultural economics, local government and labor markets, as Co-Founder and Head of Research at the [Israeli Institute for Cultural Policy](https://www.iicp.org.il) and a Research Fellow at the [Arlozorov Forum](https://www.arlozforum.org/).
+:::
 
-As Co-Founder and Head of Research at the [Israeli Institute for Cultural Policy](https://www.iicp.org.il), I lead research on inequality, cultural economics and local governance, and as a Research Fellow at the [Arlozorov Forum](https://www.arlozforum.org/) I analyze labor markets and economic policy. My MA thesis (*summa cum laude*, University of Haifa) examined the political dimensions of cultural funding through quantitative analysis.
-
-I maintain three R packages on CRAN: [ggpyramid](https://matanhakim.github.io/ggpyramid/) for population pyramids in ggplot2, [rtlr](https://matanhakim.github.io/rtlr/) for RTL languages and [il.cbs.muni](https://matanhakim.github.io/il.cbs.muni/) for Israeli municipal data. I also contribute to the wider R ecosystem, including feature development for [janitor](https://sfirke.github.io/janitor/) and proofreading [R for Data Science (2e)](https://r4ds.hadley.nz/).
+I work in R, and maintain three packages on CRAN: [ggpyramid](https://matanhakim.github.io/ggpyramid/) for population pyramids in ggplot2, [rtlr](https://matanhakim.github.io/rtlr/) for right-to-left languages and [il.cbs.muni](https://matanhakim.github.io/il.cbs.muni/) for Israeli municipal data. I have also contributed to [janitor](https://sfirke.github.io/janitor/) and to [R for Data Science (2e)](https://r4ds.hadley.nz/). The full record is in my [CV](cv.qmd).
 
 ## How I can help
 
--   **Data analysis and research for policy.** I design and carry out quantitative research for public bodies, local authorities and nonprofits, from assembling the data to the final brief, and I regularly present that work to committees of the Israeli Parliament.
+::: {.services}
+::: {.service}
+### Policy research
+Quantitative studies for public bodies, local authorities and nonprofits, from building the dataset to the brief, including briefings to Knesset committees.
+:::
 
--   **R and AI workshops for teams.** I teach teams to move their analysis into R and the tidyverse, and to work productively with AI coding tools, using the same reproducible workflows I rely on every day and write about on this blog.
+::: {.service}
+### Workshops
+Hands-on training for teams moving their analysis into R and the tidyverse, or starting to work with AI coding tools.
+:::
 
--   **Talks.** I speak about inequality, cultural policy and local government, and about how data work is changing with AI, and I have presented at venues ranging from the OECD to UN-HABITAT.
+::: {.service}
+### Talks
+Inequality, cultural policy and local government, and how AI is changing data work, at venues that have included the OECD and UN-HABITAT.
+:::
 
--   **Research and open-source collaborations.** I'm always glad to hear from researchers working on related questions, and from anyone who wants to contribute to or build on my R packages.
+::: {.service}
+### Collaborations
+Research partnerships on related questions, and contributions to my R packages from anyone who wants to build on them.
+:::
+:::
 
 ## Recent writing
 
 ::: {#recent-posts}
 :::
 
-[All posts →](posts.qmd)
+[All posts →](posts.qmd){.all-posts}
 
 ## Get in touch
 
-If any of this fits something you're working on, email me at [matanhakim@gmail.com](mailto:matanhakim@gmail.com), or reach me on Bluesky or Mastodon through the links above.
+Email me at [matanhakim@gmail.com](mailto:matanhakim@gmail.com), or find me on Bluesky and Mastodon.
